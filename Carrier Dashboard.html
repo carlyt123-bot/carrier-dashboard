@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0d1117;color:#c9d1d9;padding:16px}
+h1{font-size:26px;font-weight:700;color:#f0f6fc;margin-bottom:24px}
+.krow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:28px}
+.kpi{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:12px 14px}
+.kpi-l{font-size:10px;color:#8b949e;text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px}
+.kpi-v{font-size:26px;font-weight:700}
+.kpi-s{font-size:10px;color:#8b949e;margin-top:3px}
+.c-blue{color:#58a6ff}.c-green{color:#3fb950}.c-orange{color:#f0883e}.c-red{color:#ff7b72}.c-purple{color:#bc8cff}
+.hgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+.hcard{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px;display:flex;flex-direction:column}
+.hcard-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;order:-2}
+.csp-section{order:-1;border-bottom:1px solid #21262d;padding-bottom:10px;margin-top:10px;margin-bottom:14px}
+.att-col{display:none}
+.fiso-section-head{font-size:10px;font-weight:600;color:#58a6ff;padding-bottom:6px;margin-top:22px;margin-bottom:8px;border-bottom:1px solid #21262d;order:0;letter-spacing:.3px;text-transform:uppercase;}
+.hcard>.spills{order:0;margin-bottom:10px}
+.hcard>.prog-wrap{order:1}
+.hcard>.ptbl{order:2}
+.hcard-title{font-size:13px;font-weight:700;color:#f0f6fc}
+.hcard-sub{font-size:10px;color:#8b949e;margin-top:2px}
+.prog-wrap{margin-bottom:10px}
+.prog-label{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#8b949e;margin-bottom:4px}
+.prog-label .prog-name{font-size:11px;font-weight:600;color:#c9d1d9;letter-spacing:.2px}
+.prog-bg{background:#21262d;border-radius:4px;height:6px;overflow:hidden}
+.prog-fill{height:6px;border-radius:4px}
+.prog-label .badge{font-size:14px;font-weight:700;padding:3px 10px;border-radius:5px;letter-spacing:.2px}
+.csp-section .badge{font-size:14px;font-weight:700;padding:3px 10px;border-radius:5px}
+.ptbl{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px}
+.ptbl th{text-align:left;padding:3px 5px;color:#8b949e;font-size:9px;text-transform:uppercase;letter-spacing:.3px;border-bottom:1px solid #30363d}
+.ptbl td{padding:4px 5px;border-bottom:1px solid #21262d;vertical-align:middle;color:#c9d1d9}
+.ptbl tr:last-child td{border-bottom:none}
+.ptbl .total-row td{border-top:1px solid #30363d;font-weight:700;color:#f0f6fc;background:#1c2128}
+.mini-bar{width:48px;background:#21262d;border-radius:3px;height:4px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:3px}
+.mini-fill{height:4px;border-radius:3px}
+.badge{display:inline-block;padding:1px 5px;border-radius:3px;font-size:9px;font-weight:600}
+.b-100{background:rgba(63,185,80,.15);color:#3fb950}
+.b-high{background:rgba(88,166,255,.15);color:#58a6ff}
+.b-mid{background:rgba(240,136,62,.15);color:#f0883e}
+.b-low{background:rgba(255,123,114,.15);color:#ff7b72}
+.b-na{background:rgba(139,148,158,.1);color:#8b949e}
+.spills{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
+.spill{font-size:9px;padding:2px 6px;border-radius:8px;font-weight:600}
+.sp-plan-nso{background:rgba(88,166,255,.15);color:#58a6ff}
+.sp-nso{background:rgba(63,185,80,.15);color:#3fb950}
+.sp-plan-ref{background:rgba(188,140,255,.15);color:#bc8cff}
+.sp-ref{background:rgba(240,136,62,.15);color:#f0883e}
+@media print{
+  @page{size:A3 landscape;margin:0}
+  html,body{margin:0;padding:0!important;background:#0d1117;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:hidden}
+  #pw{transform:scale(0.52);transform-origin:top left;width:192%;padding:10mm;box-sizing:border-box;background:#0d1117;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h1{font-size:50px!important}
+  .hgrid{grid-template-columns:repeat(4,1fr)!important;gap:8px!important}
+  .krow{grid-template-columns:repeat(6,1fr)!important;gap:8px!important}
+  .hcard,.kpi{page-break-inside:avoid;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div id="pw">
+<h1>Carrier Dashboard</h1>
+<div class="krow">
+  <div class="kpi" style="border-color:#26c6da;border-width:1px">
+    <div class="kpi-l" style="color:#26c6da">Carrier Shop</div>
+    <div class="kpi-v" style="color:#26c6da">80</div>
+    <div class="kpi-s">42 deployed · 52.5% att.</div>
+  </div>
+  <div class="kpi" style="border-color:#58a6ff;border-width:1px">
+    <div style="font-size:10px;font-weight:700;color:#58a6ff;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;opacity:.7">FISO</div>
+    <div class="kpi-l" style="color:#58a6ff">Total Plan (NEW + Refresh)</div>
+    <div class="kpi-v c-blue">1,641</div>
+    <div class="kpi-s">NEW 977 · Refresh 664</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-l">Plan NEW</div>
+    <div class="kpi-v c-blue">977</div>
+    <div class="kpi-s">476 deployed · 48.7% att.</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-l">NEW Deployed</div>
+    <div class="kpi-v c-orange">476</div>
+    <div class="kpi-s">of 977 planned</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-l">Plan Refresh</div>
+    <div class="kpi-v c-purple">664</div>
+    <div class="kpi-s">541 refreshed · 81.5% att.</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-l">Refreshed</div>
+    <div class="kpi-v c-green">541</div>
+    <div class="kpi-s">of 664 planned</div>
+  </div>
+</div>
+<div style="background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px;margin-bottom:28px">
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+    <div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#8b949e;margin-bottom:5px">
+        <span>Carrier Shop Attainment</span><span style="color:#f0f6fc;font-weight:600">42 / 80 &nbsp;·&nbsp; 52.5%</span>
+      </div>
+      <div style="background:#21262d;border-radius:6px;height:8px;overflow:hidden"><div style="width:52.5%;height:8px;background:#26c6da;border-radius:6px"></div></div>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#8b949e;margin-bottom:5px">
+        <span>NEW Attainment</span><span style="color:#f0f6fc;font-weight:600">476 / 977 &nbsp;·&nbsp; 48.7%</span>
+      </div>
+      <div style="background:#21262d;border-radius:6px;height:8px;overflow:hidden"><div style="width:48.7%;height:8px;background:#58a6ff;border-radius:6px"></div></div>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#8b949e;margin-bottom:5px">
+        <span>Refresh Attainment</span><span style="color:#f0f6fc;font-weight:600">541 / 664 &nbsp;·&nbsp; 81.5%</span>
+      </div>
+      <div style="background:#21262d;border-radius:6px;height:8px;overflow:hidden"><div style="width:81.5%;height:8px;background:#3fb950;border-radius:6px"></div></div>
+    </div>
+  </div>
+</div>
+<div class="hgrid">
+<div class="hcard">
+  <div class="hcard-head"><div><div class="hcard-title">TURKIYE</div><div class="hcard-sub">Turkcell · full data from files</div></div></div>
+  <div class="fiso-section-head">FISO</div>
+  <div class="spills">
+    <span class="spill sp-plan-nso">NEW plan 376</span><span class="spill sp-nso">deployed 319</span>
+    <span class="spill sp-plan-ref">Refresh plan 419</span><span class="spill sp-ref">refreshed 193</span>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label"><span class="prog-name">NEW</span><span>319 / 376 &nbsp;·&nbsp; <span class="badge b-high">84.8%</span></span></div>
+    <div class="prog-bg"><div class="prog-fill" style="width:84.8%;background:#58a6ff"></div></div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label"><span class="prog-name">Refresh</span><span>193 / 419 &nbsp;·&nbsp; <span class="badge b-mid">46.1%</span></span></div>
+    <div class="prog-bg"><div class="prog-fill" style="width:46.1%;background:#bc8cff"></div></div>
+  </div>
+  <table class="ptbl">
+    <thead><tr><th>Partner</th><th>Plan NEW</th><th>NEW</th><th>Plan Ref</th><th>Refreshed</th><th>NEW Att.</th><th>Ref Att.</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Turkcell</strong></td><td>376</td><td>319</td><td>419</td><td>193</td><td><span class="badge b-high">84.8%</span></td><td><span class="badge b-mid">46.1%</span></td></tr>
+    </tbody>
+  </table>
+  <div class="csp-section">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+      <span style="font-size:10px;font-weight:600;color:#26c6da">Carrier Shop</span><span class="badge b-mid">60%</span>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-label"><span class="prog-name">CSP Deployed</span><span>9 / 15</span></div>
+      <div class="prog-bg"><div class="prog-fill" style="width:60%;background:#26c6da"></div></div>
+    </div>
+    <div class="spills">
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">Plan 15</span>
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">Deployed 9</span>
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">In Progress 18</span>
+    </div>
+    <table class="ptbl" style="margin-top:8px">
+      <thead><tr><th>Partner</th><th>Plan</th><th>Deployed</th><th>Att.</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Turkcell</strong></td><td>15</td><td>9</td><td><span class="badge b-mid">60%</span></td></tr>
+        <tr class="total-row"><td>Sub Hub Total</td><td>15</td><td>9</td><td><span class="badge b-mid">60%</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="hcard">
+  <div class="hcard-head"><div><div class="hcard-title">SHIP</div><div class="hcard-sub">Italy · Spain · Portugal · 5 partners visible</div></div></div>
+  <div class="fiso-section-head">FISO</div>
+  <div class="spills">
+    <span class="spill sp-plan-nso">NEW plan 10</span><span class="spill sp-nso">deployed 67</span>
+    <span class="spill sp-plan-ref">Refresh plan 139</span><span class="spill sp-ref">refreshed 66</span>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label"><span class="prog-name">NEW</span><span>67 deployed vs 10 plan &nbsp;·&nbsp; <span class="badge b-100">100%+</span></span></div>
+    <div class="prog-bg"><div class="prog-fill" style="width:100%;background:#58a6ff"></div></div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label"><span class="prog-name">Refresh</span><span>66 / 139 &nbsp;·&nbsp; <span class="badge b-mid">47.5%</span></span></div>
+    <div class="prog-bg"><div class="prog-fill" style="width:47.5%;background:#bc8cff"></div></div>
+  </div>
+  <table class="ptbl">
+    <thead><tr><th>Partner</th><th>Plan NEW</th><th>NEW</th><th>Plan Ref</th><th>Refreshed</th><th>Ref Att.</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Wind Tre</strong></td><td>—</td><td>19</td><td>—</td><td>—</td><td><span class="badge b-na">—</span></td></tr>
+      <tr><td><strong>TIM Retail</strong></td><td>—</td><td>19</td><td>24</td><td>1</td><td><span class="badge b-low">4.2%</span></td></tr>
+      <tr><td><strong>TIM Franchise</strong></td><td>—</td><td>16</td><td>25</td><td>4</td><td><span class="badge b-low">16%</span></td></tr>
+      <tr><td><strong>Orange</strong></td><td>—</td><td>13</td><td>40</td><td>55</td><td><span class="badge b-100">137.5%</span></td></tr>
+      <tr><td><strong>Telefonica Moviles ES</strong></td><td>6</td><td>—</td><td>16</td><td>3</td><td><span class="badge b-low">18.8%</span></td></tr>
+      <tr><td><strong>Complutel HQ</strong></td><td>1</td><td>—</td><td>6</td><td>—</td><td><span class="badge b-na">0%</span></td></tr>
+      <tr><td><strong>Mobile Phone</strong></td><td>1</td><td>—</td><td>4</td><td>1</td><td><span class="badge b-low">25%</span></td></tr>
+      <tr><td><strong>Telefonica Especialistas</strong></td><td>1</td><td>—</td><td>2</td><td>—</td><td><span class="badge b-na">0%</span></td></tr>
+      <tr><td><strong>Commcenter</strong></td><td>1</td><td>—</td><td>2</td><td>2</td><td><span class="badge b-100">100%</span></td></tr>
+      <tr><td><strong>Vodafone Portugal</strong></td><td>—</td><td>—</td><td>20</td><td>—</td><td><span class="badge b-na">0%</span></td></tr>
+      <tr class="total-row"><td>Sub Hub Total</td><td>10</td><td>67</td><td>139</td><td>66</td><td><span class="badge b-mid">47.5%</span></td></tr>
+    </tbody>
+  </table>
+  <div class="csp-section">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+      <span style="font-size:10px;font-weight:600;color:#26c6da">Carrier Shop</span><span class="badge b-high">75%</span>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-label"><span class="prog-name">CSP Deployed</span><span>3 / 4</span></div>
+      <div class="prog-bg"><div class="prog-fill" style="width:75%;background:#26c6da"></div></div>
+    </div>
+    <div class="spills">
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">Plan 4</span>
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">Deployed 3</span>
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">In Progress 9</span>
+    </div>
+    <table class="ptbl" style="margin-top:8px">
+      <thead><tr><th>Partner</th><th>Plan</th><th>Deployed</th><th>Att.</th></tr></thead>
+      <tbody>
+        <tr><td style="font-style:italic;color:#8b949e">Others</td><td>4</td><td>3</td><td><span class="badge b-high">75%</span></td></tr>
+        <tr class="total-row"><td>Sub Hub Total</td><td>4</td><td>3</td><td><span class="badge b-high">75%</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="hcard">
+  <div class="hcard-head"><div><div class="hcard-title">CEEI</div><div class="hcard-sub">Central &amp; Eastern Europe · 4+ partners visible</div></div></div>
+  <div class="fiso-section-head">FISO</div>
+  <div class="spills">
+    <span class="spill sp-plan-nso">NEW plan 229</span><span class="spill sp-nso">deployed 4</span>
+    <span class="spill sp-plan-ref">Refresh plan 0</span><span class="spill sp-ref">refreshed 0</span>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label"><span class="prog-name">NEW</span><span>4 / 229 &nbsp;·&nbsp; <span class="badge b-low">1.7%</span></span></div>
+    <div class="prog-bg"><div class="prog-fill" style="width:1.7%;background:#ff7b72"></div></div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label"><span class="prog-name">Refresh</span><span>0 / 0</span></div>
+    <div class="prog-bg"><div class="prog-fill" style="width:0%;background:#bc8cff"></div></div>
+  </div>
+  <table class="ptbl">
+    <thead><tr><th>Partner</th><th>Plan NEW</th><th>NEW</th><th>Plan Ref</th><th>Refreshed</th></tr></thead>
+    <tbody>
+      <tr><td><strong>T-Mobile Polska</strong></td><td>59</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td><strong>A1 Bulgaria EAD</strong></td><td>46</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td><strong>Vodafone Romania</strong></td><td>39</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td><strong>Magyar Telekom</strong></td><td>20</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td><strong>Hrvatski Telekom</strong></td><td>16</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td><strong>Telekom Slovenije</strong></td><td>13</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td><strong>A1 Slovenija</strong></td><td>8</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td><strong>A1 Hrvatska</strong></td><td>7</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td><strong>Telemach Slovenija</strong></td><td>6</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td><strong>Telemach Hrvatska</strong></td><td>5</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td><strong>Orange Slovensko</strong></td><td>5</td><td>2</td><td>—</td><td>—</td></tr>
+      <tr><td><strong>O2 CZ Praha</strong></td><td>5</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td><strong>Vodafone Czech Rep</strong></td><td>—</td><td>2</td><td>—</td><td>—</td></tr>
+      <tr class="total-row"><td>Sub Hub Total</td><td>229</td><td>4</td><td>0</td><td>0</td></tr>
+    </tbody>
+  </table>
+  <div class="csp-section">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+      <span style="font-size:10px;font-weight:600;color:#26c6da">Carrier Shop</span><span class="badge b-high">81.8%</span>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-label"><span class="prog-name">CSP Deployed</span><span>9 / 11</span></div>
+      <div class="prog-bg"><div class="prog-fill" style="width:81.8%;background:#26c6da"></div></div>
+    </div>
+    <div class="spills">
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">Plan 11</span>
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">Deployed 9</span>
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">In Progress 8</span>
+    </div>
+    <table class="ptbl" style="margin-top:8px">
+      <thead><tr><th>Partner</th><th>Plan</th><th>Deployed</th><th>Att.</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Vodafone Romania</strong></td><td>—</td><td>3</td><td><span class="badge b-na">—</span></td></tr>
+        <tr><td style="font-style:italic;color:#8b949e">Others</td><td>11</td><td>6</td><td><span class="badge b-high">54.5%</span></td></tr>
+        <tr class="total-row"><td>Sub Hub Total</td><td>11</td><td>9</td><td><span class="badge b-high">81.8%</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="hcard">
+  <div class="hcard-head"><div><div class="hcard-title">DACH</div><div class="hcard-sub">Germany · Austria · Switzerland · 6 partners</div></div></div>
+  <div class="fiso-section-head">FISO</div>
+  <div class="spills">
+    <span class="spill sp-plan-nso">NEW plan 212</span><span class="spill sp-nso">deployed 5</span>
+    <span class="spill sp-plan-ref">Refresh plan 3</span><span class="spill sp-ref">refreshed 110</span>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label"><span class="prog-name">NEW</span><span>5 / 212 &nbsp;·&nbsp; <span class="badge b-low">2.4%</span></span></div>
+    <div class="prog-bg"><div class="prog-fill" style="width:2.4%;background:#58a6ff"></div></div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label"><span class="prog-name">Refresh (unplanned deployments)</span><span>110 refreshed vs 3 plan</span></div>
+    <div class="prog-bg"><div class="prog-fill" style="width:100%;background:#3fb950"></div></div>
+  </div>
+  <table class="ptbl">
+    <thead><tr><th>Partner</th><th>Plan NEW</th><th>NEW</th><th>Plan Ref</th><th>Refreshed</th><th>NEW Att.</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Swisscom HQ</strong></td><td>112</td><td>2</td><td>—</td><td>98</td><td><span class="badge b-low">1.8%</span></td></tr>
+      <tr><td><strong>Sunrise HQ</strong></td><td>65</td><td>—</td><td>3</td><td>6</td><td><span class="badge b-na">0%</span></td></tr>
+      <tr><td><strong>T-Mobile</strong></td><td>20</td><td>1</td><td>—</td><td>1</td><td><span class="badge b-low">5%</span></td></tr>
+      <tr><td><strong>A1 Telekom Austria</strong></td><td>15</td><td>—</td><td>—</td><td>—</td><td><span class="badge b-na">0%</span></td></tr>
+      <tr><td><strong>Telefónica Germany</strong></td><td>—</td><td>—</td><td>—</td><td>2</td><td><span class="badge b-na">—</span></td></tr>
+      <tr><td><strong>Telekom Deutschland</strong></td><td>—</td><td>2</td><td>—</td><td>3</td><td><span class="badge b-na">—</span></td></tr>
+      <tr class="total-row"><td>Sub Hub Total</td><td>212</td><td>5</td><td>3</td><td>110</td><td><span class="badge b-low">2.4%</span></td></tr>
+    </tbody>
+  </table>
+  <div class="csp-section">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+      <span style="font-size:10px;font-weight:600;color:#26c6da">Carrier Shop</span><span class="badge b-100">116.7%</span>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-label"><span class="prog-name">CSP Deployed</span><span>7 / 6</span></div>
+      <div class="prog-bg"><div class="prog-fill" style="width:100%;background:#26c6da"></div></div>
+    </div>
+    <div class="spills">
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">Plan 6</span>
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">Deployed 7</span>
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">In Progress 3</span>
+    </div>
+    <table class="ptbl" style="margin-top:8px">
+      <thead><tr><th>Partner</th><th>Plan</th><th>Deployed</th><th>Att.</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Telefónica Germany</strong></td><td>—</td><td>1</td><td><span class="badge b-na">—</span></td></tr>
+        <tr><td style="font-style:italic;color:#8b949e">Others</td><td>6</td><td>6</td><td><span class="badge b-100">100%</span></td></tr>
+        <tr class="total-row"><td>Sub Hub Total</td><td>6</td><td>7</td><td><span class="badge b-100">116.7%</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="hcard">
+  <div class="hcard-head"><div><div class="hcard-title">NORDICS</div><div class="hcard-sub">Sweden · Finland · Denmark · Norway · 5 partners</div></div></div>
+  <div class="fiso-section-head">FISO</div>
+  <div class="spills">
+    <span class="spill sp-plan-nso">NEW plan 78</span><span class="spill sp-nso">deployed 24</span>
+    <span class="spill sp-plan-ref">Refresh plan 0</span><span class="spill sp-ref">refreshed 0</span>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label"><span class="prog-name">NEW</span><span>24 / 78 &nbsp;·&nbsp; <span class="badge b-low">30.8%</span></span></div>
+    <div class="prog-bg"><div class="prog-fill" style="width:30.8%;background:#58a6ff"></div></div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label"><span class="prog-name">Refresh</span><span>0 / 0</span></div>
+    <div class="prog-bg"><div class="prog-fill" style="width:0%;background:#bc8cff"></div></div>
+  </div>
+  <table class="ptbl">
+    <thead><tr><th>Partner</th><th>Plan NEW</th><th>NEW</th><th>Plan Ref</th><th>Refreshed</th><th>NEW Att.</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Elisa OYJ</strong></td><td>22</td><td>—</td><td>—</td><td>—</td><td><span class="badge b-na">0%</span></td></tr>
+      <tr><td><strong>Telenor Mobil</strong></td><td>16</td><td>—</td><td>—</td><td>—</td><td><span class="badge b-na">0%</span></td></tr>
+      <tr><td><strong>Telia Finland OYJ</strong></td><td>16</td><td>21</td><td>—</td><td>—</td><td><span class="badge b-100">131.3%</span></td></tr>
+      <tr><td><strong>Tele2 Sverige AB</strong></td><td>15</td><td>—</td><td>—</td><td>—</td><td><span class="badge b-na">0%</span></td></tr>
+      <tr><td><strong>Telia (Denmark)</strong></td><td>9</td><td>3</td><td>—</td><td>—</td><td><span class="badge b-low">33.3%</span></td></tr>
+      <tr class="total-row"><td>Sub Hub Total</td><td>78</td><td>24</td><td>—</td><td>—</td><td><span class="badge b-low">30.8%</span></td></tr>
+    </tbody>
+  </table>
+  <div class="csp-section">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+      <span style="font-size:10px;font-weight:600;color:#26c6da">Carrier Shop</span><span class="badge b-mid">40%</span>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-label"><span class="prog-name">CSP Deployed</span><span>4 / 10</span></div>
+      <div class="prog-bg"><div class="prog-fill" style="width:40%;background:#26c6da"></div></div>
+    </div>
+    <div class="spills">
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">Plan 10</span>
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">Deployed 4</span>
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">In Progress 24</span>
+    </div>
+    <table class="ptbl" style="margin-top:8px">
+      <thead><tr><th>Partner</th><th>Plan</th><th>Deployed</th><th>Att.</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Tele2 Sverige AB</strong></td><td>—</td><td>1</td><td><span class="badge b-na">—</span></td></tr>
+        <tr><td><strong>Telia (Denmark)</strong></td><td>—</td><td>1</td><td><span class="badge b-na">—</span></td></tr>
+        <tr><td style="font-style:italic;color:#8b949e">Others</td><td>10</td><td>2</td><td><span class="badge b-low">20%</span></td></tr>
+        <tr class="total-row"><td>Sub Hub Total</td><td>10</td><td>4</td><td><span class="badge b-mid">40%</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="hcard">
+  <div class="hcard-head"><div><div class="hcard-title">UK&amp;I</div><div class="hcard-sub">United Kingdom · Ireland · 3 partners visible</div></div></div>
+  <div class="fiso-section-head">FISO</div>
+  <div class="spills">
+    <span class="spill sp-plan-nso">NEW plan 27</span><span class="spill sp-nso">deployed 34</span>
+    <span class="spill sp-plan-ref">Refresh plan 0</span><span class="spill sp-ref">refreshed 66</span>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label"><span class="prog-name">NEW</span><span>34 deployed vs 27 plan &nbsp;·&nbsp; <span class="badge b-100">100%+</span></span></div>
+    <div class="prog-bg"><div class="prog-fill" style="width:100%;background:#58a6ff"></div></div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label"><span class="prog-name">Refresh (unplanned deployments)</span><span>66 refreshed</span></div>
+    <div class="prog-bg"><div class="prog-fill" style="width:100%;background:#3fb950"></div></div>
+  </div>
+  <table class="ptbl">
+    <thead><tr><th>Partner</th><th>Plan NEW</th><th>NEW</th><th>Plan Ref</th><th>Refreshed</th><th>NEW Att.</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Three Ireland</strong></td><td>27</td><td>24</td><td>—</td><td>—</td><td><span class="badge b-high">88.9%</span></td></tr>
+      <tr><td><strong>Telefonica UK (O2)</strong></td><td>—</td><td>8</td><td>—</td><td>1</td><td><span class="badge b-na">—</span></td></tr>
+      <tr><td><strong>EE</strong></td><td>—</td><td>2</td><td>—</td><td>4</td><td><span class="badge b-na">—</span></td></tr>
+      <tr><td><strong>Vodafone UK</strong></td><td>—</td><td>—</td><td>—</td><td>61</td><td><span class="badge b-na">—</span></td></tr>
+      <tr class="total-row"><td>Sub Hub Total</td><td>27</td><td>34</td><td>—</td><td>66</td><td><span class="badge b-100">125.9%</span></td></tr>
+    </tbody>
+  </table>
+  <div class="csp-section">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+      <span style="font-size:10px;font-weight:600;color:#26c6da">Carrier Shop</span><span class="badge b-na">—</span>
+    </div>
+    <div class="spills"><span class="spill" style="background:rgba(139,148,158,.1);color:#8b949e">No CSP plan</span></div>
+  </div>
+</div>
+<div class="hcard">
+  <div class="hcard-head"><div><div class="hcard-title">FNBL</div><div class="hcard-sub">France · Netherlands · Belgium · 6 partners</div></div></div>
+  <div class="fiso-section-head">FISO</div>
+  <div class="spills">
+    <span class="spill sp-plan-nso">NEW plan 45</span><span class="spill sp-nso">deployed 23</span>
+    <span class="spill sp-plan-ref">Refresh plan 103</span><span class="spill sp-ref">refreshed 106</span>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label"><span class="prog-name">NEW</span><span>23 / 45 &nbsp;·&nbsp; <span class="badge b-mid">51.1%</span></span></div>
+    <div class="prog-bg"><div class="prog-fill" style="width:51.1%;background:#58a6ff"></div></div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-label"><span class="prog-name">Refresh</span><span>106 / 103 &nbsp;·&nbsp; <span class="badge b-100">102.9%</span></span></div>
+    <div class="prog-bg"><div class="prog-fill" style="width:100%;background:#3fb950"></div></div>
+  </div>
+  <table class="ptbl">
+    <thead><tr><th>Partner</th><th>Plan NEW</th><th>NEW</th><th>Plan Ref</th><th>Refreshed</th><th>NEW Att.</th><th>Ref Att.</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Free</strong></td><td>20</td><td>—</td><td>100</td><td>100</td><td><span class="badge b-na">0%</span></td><td><span class="badge b-100">100%</span></td></tr>
+      <tr><td><strong>Vodafone Netherlands</strong></td><td>20</td><td>6</td><td>—</td><td>—</td><td><span class="badge b-low">30%</span></td><td><span class="badge b-na">—</span></td></tr>
+      <tr><td><strong>KPN B.V</strong></td><td>—</td><td>4</td><td>3</td><td>2</td><td><span class="badge b-na">—</span></td><td><span class="badge b-high">66.7%</span></td></tr>
+      <tr><td><strong>Orange Store SA</strong></td><td>—</td><td>—</td><td>—</td><td>2</td><td><span class="badge b-na">—</span></td><td><span class="badge b-na">—</span></td></tr>
+      <tr><td><strong>SFR Siège Social</strong></td><td>—</td><td>13</td><td>—</td><td>2</td><td><span class="badge b-na">—</span></td><td><span class="badge b-na">—</span></td></tr>
+      <tr><td><strong>Proximus</strong></td><td>5</td><td>—</td><td>—</td><td>—</td><td><span class="badge b-na">0%</span></td><td><span class="badge b-na">—</span></td></tr>
+      <tr class="total-row"><td>Sub Hub Total</td><td>45</td><td>23</td><td>103</td><td>106</td><td><span class="badge b-mid">51.1%</span></td><td><span class="badge b-100">102.9%</span></td></tr>
+    </tbody>
+  </table>
+  <div class="csp-section">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+      <span style="font-size:10px;font-weight:600;color:#26c6da">Carrier Shop</span><span class="badge b-100">Unplanned</span>
+    </div>
+    <div class="spills">
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">Plan 0</span>
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">Deployed 5</span>
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">In Progress 1</span>
+    </div>
+    <table class="ptbl" style="margin-top:8px">
+      <thead><tr><th>Partner</th><th>Plan</th><th>Deployed</th><th>Att.</th></tr></thead>
+      <tbody>
+        <tr><td style="font-style:italic;color:#8b949e">Others</td><td>0</td><td>5</td><td><span class="badge b-100">Unplanned</span></td></tr>
+        <tr class="total-row"><td>Sub Hub Total</td><td>0</td><td>5</td><td><span class="badge b-100">Unplanned</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="hcard">
+  <div class="hcard-head"><div><div class="hcard-title">MEA</div><div class="hcard-sub">Middle East &amp; Africa</div></div></div>
+  <div class="csp-section">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+      <span style="font-size:10px;font-weight:600;color:#26c6da">Carrier Shop</span><span class="badge b-low">6.7%</span>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-label"><span class="prog-name">CSP Deployed</span><span>2 / 30</span></div>
+      <div class="prog-bg"><div class="prog-fill" style="width:6.7%;background:#26c6da"></div></div>
+    </div>
+    <div class="spills">
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">Plan 30</span>
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">Deployed 2</span>
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">In Progress 13</span>
+    </div>
+    <table class="ptbl" style="margin-top:8px">
+      <thead><tr><th>Partner</th><th>Plan</th><th>Deployed</th><th>Att.</th></tr></thead>
+      <tbody><tr class="total-row"><td>Sub Hub Total</td><td>30</td><td>2</td><td><span class="badge b-low">6.7%</span></td></tr></tbody>
+    </table>
+  </div>
+</div>
+<div class="hcard">
+  <div class="hcard-head"><div><div class="hcard-title">UCIS</div><div class="hcard-sub">Ukraine &amp; Commonwealth</div></div></div>
+  <div class="csp-section">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+      <span style="font-size:10px;font-weight:600;color:#26c6da">Carrier Shop</span><span class="badge b-100">Unplanned</span>
+    </div>
+    <div class="spills">
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">Plan 0</span>
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">Deployed 2</span>
+    </div>
+    <table class="ptbl" style="margin-top:8px">
+      <thead><tr><th>Partner</th><th>Plan</th><th>Deployed</th><th>Att.</th></tr></thead>
+      <tbody><tr class="total-row"><td>Sub Hub Total</td><td>0</td><td>2</td><td><span class="badge b-100">Unplanned</span></td></tr></tbody>
+    </table>
+  </div>
+</div>
+<div class="hcard">
+  <div class="hcard-head"><div><div class="hcard-title">BALTICS</div><div class="hcard-sub">Estonia · Latvia · Lithuania</div></div></div>
+  <div class="csp-section">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+      <span style="font-size:10px;font-weight:600;color:#26c6da">Carrier Shop</span><span class="badge b-low">25%</span>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-label"><span class="prog-name">CSP Deployed</span><span>1 / 4</span></div>
+      <div class="prog-bg"><div class="prog-fill" style="width:25%;background:#26c6da"></div></div>
+    </div>
+    <div class="spills">
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">Plan 4</span>
+      <span class="spill" style="background:rgba(38,198,218,.15);color:#26c6da">Deployed 1</span>
+    </div>
+    <table class="ptbl" style="margin-top:8px">
+      <thead><tr><th>Partner</th><th>Plan</th><th>Deployed</th><th>Att.</th></tr></thead>
+      <tbody><tr class="total-row"><td>Sub Hub Total</td><td>4</td><td>1</td><td><span class="badge b-low">25%</span></td></tr></tbody>
+    </table>
+  </div>
+</div>
+</div>
+</div>
+</body>
+</html>
